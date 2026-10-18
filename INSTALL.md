@@ -183,7 +183,7 @@ macOS / Linux (absolute paths, user scope = available in every project):
 
 ```bash
 cd ~/google-mcp-universal
-claude mcp add --scope user --transport stdio google-ads -- "$PWD/.venv/bin/python" "$PWD/skills/google-mcp-universal/google_ads_mcp.py"
+claude mcp add --scope user --transport stdio google-ads -- "$PWD/bin/google-mcp-universal"
 claude mcp list            # google-ads: … - ✔ Connected
 ```
 
@@ -191,9 +191,11 @@ Windows (PowerShell):
 
 ```powershell
 cd $HOME\google-mcp-universal
-claude mcp add --scope user --transport stdio google-ads -- "$PWD\.venv\Scripts\python.exe" "$PWD\skills\google-mcp-universal\google_ads_mcp.py"
+claude mcp add --scope user --transport stdio google-ads -- "$PWD\bin\google-mcp-universal.cmd"
 claude mcp list
 ```
+
+The `bin/google-mcp-universal` launcher (`bin\google-mcp-universal.cmd` on Windows) runs the server with the repository's virtualenv and gives MCP clients and security tools (for example HOL Guard) a stable command name. Registrations made before 1.1.3 (`.venv` Python + `google_ads_mcp.py`) keep working.
 
 (`bash install.sh --register-claude-code` does the same on macOS/Linux. On Windows without the `claude` command, see step 2a.) Start a new session; `/mcp` shows the server and its tools (named `mcp__google-ads__…`). Remove with `claude mcp remove google-ads -s user`.
 
@@ -211,14 +213,14 @@ Edit the config file (Claude Desktop → Settings → Developer → *Edit Config
 {
   "mcpServers": {
     "google-ads": {
-      "command": "/Users/NAME/google-mcp-universal/.venv/bin/python",
-      "args": ["/Users/NAME/google-mcp-universal/skills/google-mcp-universal/google_ads_mcp.py"]
+      "command": "/Users/NAME/google-mcp-universal/bin/google-mcp-universal",
+      "args": []
     }
   }
 }
 ```
 
-Windows paths use double backslashes: `"C:\\Users\\NAME\\google-mcp-universal\\.venv\\Scripts\\python.exe"`. Keep any other servers already in `mcpServers`. On macOS/Linux `bash install.sh --register-claude-desktop` adds the entry (and keeps a backup). No `env` block is needed — the server reads `.env`.
+Windows paths use double backslashes: `"C:\\Users\\NAME\\google-mcp-universal\\bin\\google-mcp-universal.cmd"`. Keep any other servers already in `mcpServers`. On macOS/Linux `bash install.sh --register-claude-desktop` adds the entry (and keeps a backup). No `env` block is needed — the server reads `.env`.
 
 ### 6.3 Slash commands and skills (Claude Code plugin, optional)
 

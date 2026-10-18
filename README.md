@@ -4,8 +4,9 @@ A comprehensive, enterprise-grade Google Ads management plugin for Claude Code a
 
 > **Installing?** Follow **[INSTALL.md](INSTALL.md)** — a step-by-step runbook an AI assistant can execute on a clean computer (virtualenv, credentials, `verify_install.py`, Claude Code / Claude Desktop registration, troubleshooting). The sections below are background reference.
 
-## What's new in 1.1.0 – 1.1.2
+## What's new in 1.1.0 – 1.1.3
 
+- **1.1.3** — `bin/google-mcp-universal` (Windows: `bin\google-mcp-universal.cmd`) is the recommended MCP launch command: it runs the server with the repository's virtualenv and gives MCP clients and security tools such as HOL Guard a stable command name. `install.sh --register-claude-code/--register-claude-desktop` now register it; older registrations keep working.
 - **1.1.2** — Windows: install scripts print UTF-8 (no crash on cp1252 consoles), `install.sh` points Windows users to the PowerShell steps, INSTALL.md section 2a for Claude Desktop (Code tab) and bypass-permissions installs.
 - **1.1.1** — `google_ads_get_account_summary`, `google_ads_get_campaign_details` and `google_ads_get_performance_report` queried metrics that the current Google Ads API does not have (`average_position`, `conversion_rate`); they now use `conversions_from_interactions_rate`.
 
@@ -320,7 +321,7 @@ Windows: `py -3.13 -m venv .venv` then `.venv\Scripts\python -m pip install -r r
 ### 7.2 Claude Code
 
 ```bash
-claude mcp add --scope user --transport stdio google-ads -- "$PWD/.venv/bin/python" "$PWD/skills/google-mcp-universal/google_ads_mcp.py"
+claude mcp add --scope user --transport stdio google-ads -- "$PWD/bin/google-mcp-universal"
 claude mcp list                       # google-ads … ✔ Connected
 ```
 
@@ -341,8 +342,8 @@ Add the server to `claude_desktop_config.json` (Settings → Developer → Edit 
 {
   "mcpServers": {
     "google-ads": {
-      "command": "/Users/NAME/google-mcp-universal/.venv/bin/python",
-      "args": ["/Users/NAME/google-mcp-universal/skills/google-mcp-universal/google_ads_mcp.py"]
+      "command": "/Users/NAME/google-mcp-universal/bin/google-mcp-universal",
+      "args": []
     }
   }
 }

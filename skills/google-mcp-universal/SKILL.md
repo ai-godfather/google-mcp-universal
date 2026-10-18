@@ -19,7 +19,7 @@ You are managing a Google Ads account configured through this universal plugin. 
 | Developer token | the user copies it from Google Ads → Tools → API Center into `.env` (Basic access is needed for real accounts) |
 | Account settings | `setup_account.py --customer-id 1234567890 [--mcc-id …] --markets US,DE --domain US=us.example.com --merchant US=111111111`, then `setup_account.py --validate` |
 | End-to-end check | `verify_install.py --live` (stdio handshake, 186 tools, one read-only query) |
-| Register in Claude Code | `claude mcp add --scope user --transport stdio google-ads -- <plugin root>/.venv/bin/python <plugin root>/skills/google-mcp-universal/google_ads_mcp.py` |
+| Register in Claude Code | `claude mcp add --scope user --transport stdio google-ads -- <plugin root>/bin/google-mcp-universal` (Windows: `bin\google-mcp-universal.cmd`) |
 
 Rules: never ask the user to paste secrets into the chat and never print `.env`; the server reads `.env` and `config.json` itself, so MCP client configs need no secrets.
 

@@ -16,6 +16,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVER="$ROOT/skills/google-mcp-universal/google_ads_mcp.py"
+LAUNCHER="$ROOT/bin/google-mcp-universal"  # stable command name for MCP clients; runs SERVER with .venv
 VENV="$ROOT/.venv"
 PYTHON_ARG=""
 REG_CODE=0
@@ -78,18 +79,19 @@ else
   echo "[3/5] No config.json yet — create it with: $VENV/bin/python $ROOT/setup_account.py  (or --customer-id … flags)"
 fi
 
-# 4. MCP registration (command + script path only; credentials stay in .env)
+# 4. MCP registration (launcher command only; credentials stay in .env)
+chmod +x "$LAUNCHER" 2>/dev/null || true  # a zip download can drop the executable bit
 if [ "$REG_CODE" -eq 1 ]; then
   if command -v claude >/dev/null 2>&1; then
     if claude mcp get google-ads >/dev/null 2>&1; then
       echo "[4/5] Claude Code already has a 'google-ads' server — remove it first: claude mcp remove google-ads -s user"
     else
-      claude mcp add --scope user --transport stdio google-ads -- "$VENV/bin/python" "$SERVER"
+      claude mcp add --scope user --transport stdio google-ads -- "$LAUNCHER"
       echo "[4/5] Registered in Claude Code (user scope). Check with: claude mcp list"
     fi
   else
     echo "[4/5] 'claude' CLI not found — install Claude Code, then run:"
-    echo "      claude mcp add --scope user --transport stdio google-ads -- \"$VENV/bin/python\" \"$SERVER\""
+    echo "      claude mcp add --scope user --transport stdio google-ads -- \"$LAUNCHER\""
   fi
 fi
 if [ "$REG_DESKTOP" -eq 1 ]; then
@@ -99,11 +101,11 @@ if [ "$REG_DESKTOP" -eq 1 ]; then
   esac
   mkdir -p "$(dirname "$DESKTOP_CFG")"
   [ -f "$DESKTOP_CFG" ] && cp "$DESKTOP_CFG" "$DESKTOP_CFG.backup-$(date +%Y%m%d%H%M%S)"
-  DESKTOP_CFG="$DESKTOP_CFG" VENV_PY="$VENV/bin/python" SERVER="$SERVER" "$VENV/bin/python" - <<'PYEOF'
+  DESKTOP_CFG="$DESKTOP_CFG" LAUNCHER="$LAUNCHER" "$VENV/bin/python" - <<'PYEOF'
 import json, os
 path = os.environ["DESKTOP_CFG"]
 cfg = json.load(open(path, encoding="utf-8")) if os.path.exists(path) and os.path.getsize(path) else {}
-cfg.setdefault("mcpServers", {})["google-ads"] = {"command": os.environ["VENV_PY"], "args": [os.environ["SERVER"]]}
+cfg.setdefault("mcpServers", {})["google-ads"] = {"command": os.environ["LAUNCHER"], "args": []}
 with open(path, "w", encoding="utf-8") as f:
     json.dump(cfg, f, indent=2)
 print(f"[4/5] Registered in Claude Desktop: {path} — quit and reopen Claude Desktop")

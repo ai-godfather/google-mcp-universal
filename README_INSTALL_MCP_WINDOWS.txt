@@ -122,7 +122,7 @@ SPIS TRESCI
 6. PODLACZENIE DO CLAUDE
 ================================================================
   6.1 Claude Code (PowerShell, w FOLDER):
-    claude mcp add --scope user --transport stdio google-ads -- "$PWD\.venv\Scripts\python.exe" "$PWD\skills\google-mcp-universal\google_ads_mcp.py"
+    claude mcp add --scope user --transport stdio google-ads -- "$PWD\bin\google-mcp-universal.cmd"
     claude mcp list          ->  google-ads ... ✔ Connected
       Brak polecenia "claude" w powloce? Zainstaluj CLI:  irm https://claude.ai/install.ps1 | iex
       (albo: winget install Anthropic.ClaudeCode), otworz nowa powloke i powtorz claude mcp add.
@@ -134,8 +134,8 @@ SPIS TRESCI
     {
       "mcpServers": {
         "google-ads": {
-          "command": "C:\\Users\\NAZWA\\google-mcp-universal\\.venv\\Scripts\\python.exe",
-          "args": ["C:\\Users\\NAZWA\\google-mcp-universal\\skills\\google-mcp-universal\\google_ads_mcp.py"]
+          "command": "C:\\Users\\NAZWA\\google-mcp-universal\\bin\\google-mcp-universal.cmd",
+          "args": []
         }
       }
     }

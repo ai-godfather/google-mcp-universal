@@ -359,5 +359,5 @@ if "somebrand" in domain: return "XYZ"  # NEVER hardcode brand mapping
 | `CUSTOMER_ID is 0000000000` | config.json missing customer_id | Edit config.json |
 | `RefreshError` | OAuth token expired | Regenerate refresh token |
 | `batch_state.db locked` | Multiple MCP instances | Kill duplicate processes |
-| Tools not showing in Claude | Wrong path in claude_desktop_config.json | Point to `skills/google-mcp-universal/google_ads_mcp.py` |
+| Tools not showing in Claude | Wrong path in claude_desktop_config.json | Point `command` to `bin/google-mcp-universal` (Windows: `bin\google-mcp-universal.cmd`) |
 | Plugin name collision | Old plugin with same skill name | Uninstall old version first |

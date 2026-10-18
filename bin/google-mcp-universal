@@ -1,0 +1,16 @@
+#!/bin/sh
+# google-mcp-universal: stable launch command for the Google Ads MCP server (stdio).
+# Register this command in MCP clients instead of "<venv python> google_ads_mcp.py": it runs the server with the
+# repository's virtualenv and gives clients and security tools (for example HOL Guard) a stable executable name.
+here=$0
+while [ -h "$here" ]; do  # follow symlinks such as ~/.local/bin/google-mcp-universal
+  link=$(readlink "$here")
+  case $link in /*) here=$link ;; *) here=$(dirname "$here")/$link ;; esac
+done
+root=$(cd "$(dirname "$here")/.." && pwd)
+py="$root/.venv/bin/python"
+if [ ! -x "$py" ]; then
+  echo "google-mcp-universal: $py not found - run install.sh first (see INSTALL.md)" >&2
+  exit 1
+fi
+exec "$py" "$root/skills/google-mcp-universal/google_ads_mcp.py" "$@"
