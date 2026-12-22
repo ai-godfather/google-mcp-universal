@@ -9423,11 +9423,15 @@ def register_batch_tools(mcp_app):
             conversion_counts = {}
             if stale_ag_ids:
                 ag_ids_str = ",".join(stale_ag_ids)
+                # GAQL has no LAST_365_DAYS literal, so pass explicit dates
+                from datetime import date, timedelta
+                yesterday = date.today() - timedelta(days=1)
+                year_ago = yesterday - timedelta(days=364)
                 conv_query = f"""
                     SELECT ad_group.id, metrics.conversions
                     FROM ad_group
                     WHERE ad_group.id IN ({ag_ids_str})
-                      AND segments.date DURING LAST_365_DAYS
+                      AND segments.date BETWEEN '{year_ago}' AND '{yesterday}'
                 """
                 try:
                     conv_results = _execute_gaql(customer_id, conv_query, page_size=1000)
